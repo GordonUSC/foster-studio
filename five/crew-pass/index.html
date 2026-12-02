@@ -2608,7 +2608,7 @@ var r=Math.random;
 
 var state={name:"",role:ROLES[0],plate:null,platePicked:false};
 var out=document.getElementById("out"),cv=document.createElement("canvas");
-var blob=null,file=null,lastURL=null,ready=false,timer=null;
+var blob=null,file=null,lastURL=null,ready=false,timer=null,rev=0;
 var saveBtn=document.getElementById("save"),dlBtn=document.getElementById("dl"),statusEl=document.getElementById("status");
 function plateById(id){for(var i=0;i<PLATES.length;i++)if(PLATES[i].id===id)return PLATES[i]}
 
@@ -2616,10 +2616,12 @@ function fileName(n){return "FANGSPEARE-Crew-Pass-"+(n.replace(/[^A-Z0-9]+/g,"-"
 function draw(){
   if(!ready)return;
   var plate=state.plate||plateById(state.role.plate);
+  var myRev=rev;
   var res=render(cv,{name:state.name,role:state.role,plate:plate});
   saveBtn.disabled=true;dlBtn.disabled=true;
   try{
     cv.toBlob(function(b){
+      if(myRev!==rev)return;
       if(!b){statusEl.textContent="This browser could not make the image. Try opening the page in Safari or Chrome.";return}
       blob=b;file=null;try{file=new File([b],fileName(res.name),{type:"image/png"})}catch(e){}
       if(lastURL)URL.revokeObjectURL(lastURL);lastURL=URL.createObjectURL(b);out.src=lastURL;
@@ -2629,7 +2631,8 @@ function draw(){
     },"image/png");
   }catch(e){statusEl.textContent="Open this page from its web link to save your pass."}
 }
-function schedule(){clearTimeout(timer);timer=setTimeout(draw,140)}
+function invalidate(){rev++;blob=null;file=null;saveBtn.disabled=true;dlBtn.disabled=true}
+function schedule(){invalidate();clearTimeout(timer);timer=setTimeout(draw,140)}
 
 function download(){
   if(!blob)return;
