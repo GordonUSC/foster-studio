@@ -329,7 +329,7 @@ function size(){
     for(var i=0;i<N;i++){px[i]=px[i]?px[i]*GX/ow:Math.random()*GX;py[i]=py[i]?py[i]*GY/oh:Math.random()*GY}
     cache={};markField=null;buildMark();
     var key=curKey;curKey="";
-    var F=key==="mark"&&markField?markField:key==="idle"||!key?chladni(IDLE):chladni(key.split(",").map(Number));
+    var F=key==="mark"&&markField?markField:key==="idle"||!key||key==="morph"?chladni(IDLE):chladni(key.split(",").map(Number));
     fa=fb=F;blend=1;curKey=key||"idle";
   }
   var t2=tr.getBoundingClientRect();tr.width=Math.round(t2.width*dpr);tr.height=Math.round(t2.height*dpr);
