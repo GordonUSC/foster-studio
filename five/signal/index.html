@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- STYLE: Under-Ice Sonar Ascent Log (seismograph drum strip x submarine sonar, read from the abyss up to the light) | WHY: the story is a measurement of how far the signal traveled, so every number becomes a dated instrument reading and the scroll itself is the ascent toward the ice | ALT: Expedition broadside poster, one huge number per flat black panel (rejected: repeats the black-ice card look Foster already owns) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#03090d">
+<title>The Signal Reaches</title>
+<meta name="description" content="How far the FANGSPEARE signal has traveled since the SoundCloud soft launch, Oct 12, 2026.">
+<link rel="preload" href="assets/plate.jpg" as="image">
+<style>
+@font-face{font-family:"FS Stone";src:url("assets/FangspeareStone-Cracked.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"FS Stone Solid";src:url("assets/FangspeareStone-Solid.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"FS Glyph";src:url("assets/FangspeareGlyph-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"FS Glyph Solid";src:url("assets/FangspeareGlyph-Solid.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url("assets/Jost-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --abyss:#03090d; --deep:#062029; --strata:#0b3440; --brine:#12505e;
+  --ice:#ecf2f5; --frost:#82969f; --cyan:#5fe3f0; --glow:#a8f3fa; --rime:#c9e6ec;
+  --rail:44px;
+}
+*{box-sizing:border-box}
+html{background:var(--abyss);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ice);background:var(--abyss);font-family:"Jost",system-ui,sans-serif;font-weight:400;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the plate: fixed, pans from the abyss (bottom of image) up to the ice as you rise */
+.sea{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--abyss)}
+.sea img{position:absolute;left:50%;bottom:0;height:175vh;width:auto;max-width:none;transform:translate(-50%,0);will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+@media (max-width:760px){.sea img{-webkit-mask-image:none;mask-image:none;height:128vh}}
+.sea::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,13,.1),rgba(3,9,13,.45))}
+
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:72px 0 40px}
+.mark{width:min(78vw,420px);height:auto;display:block;margin:0 0 22px;filter:drop-shadow(0 0 18px rgba(95,227,240,.18))}
+.eyebrow,.stamp,.read,.kicker,.go,.tiny,time{font-family:"Jost",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:12px}
+.eyebrow{color:var(--frost);margin:0 0 10px}
+h1{font-family:"Jost",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(30px,9vw,56px);line-height:1.04;margin:0 0 16px;color:var(--cyan);text-shadow:0 0 28px rgba(95,227,240,.35)}
+.lede{font-size:18px;max-width:30ch;margin:0 0 26px;color:var(--rime)}
+.ping-main{display:inline-flex;align-self:flex-start;max-width:100%;align-items:center;gap:14px;background:rgba(6,32,41,.55);border:1px solid rgba(95,227,240,.5);color:var(--ice);border-radius:999px;padding:10px 20px 10px 10px;font:500 13px/1 "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ping-main .sonar{width:40px;height:40px;pointer-events:none}
+.hint{margin:14px 0 0;color:var(--frost);font-size:14px}
+.nojs .ping-main,.nojs .hint{display:none}
+.scrollcue{margin-top:44px;color:var(--frost);font:500 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+
+/* section chapter heads */
+.chapter{padding:56px 0 8px;border-top:1px solid rgba(130,150,159,.25)}
+.chapter p{margin:0;color:var(--frost)}
+.chapter h2{font:500 clamp(22px,6.4vw,34px)/1.15 "Jost",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 0;color:var(--ice)}
+
+/* rings on the trace */
+.ring{position:relative;display:grid;grid-template-columns:var(--rail) 1fr;gap:12px;padding:30px 0}
+.trace{width:var(--rail);height:100%;position:absolute;left:0;top:0}
+.trace polyline{fill:none;stroke:var(--cyan);stroke-width:1.3;vector-effect:non-scaling-stroke;opacity:.75}
+.log{grid-column:2;min-width:0;padding:18px 18px 20px;background:linear-gradient(160deg,rgba(6,32,41,.82),rgba(3,9,13,.72));border-left:1px solid rgba(95,227,240,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.stamp{display:flex;justify-content:space-between;gap:10px;margin:0 0 12px;color:var(--frost)}
+.stamp time{color:var(--glow);letter-spacing:.16em}
+.no{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.kicker{margin:0;color:var(--rime)}
+.title{margin:4px 0 8px;font-weight:400;line-height:1.02;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.st{font-family:"FS Stone","Jost",sans-serif;font-size:clamp(34px,10.5vw,58px);color:#f4f4f0;letter-spacing:0;text-transform:none}
+.gl{font-family:"FS Glyph","Jost",sans-serif;font-size:clamp(34px,10.5vw,58px);color:#f4f4f0;letter-spacing:.02em;text-transform:uppercase}
+.gl.sm{font-family:"FS Glyph Solid","Jost",sans-serif;font-size:17px}
+.st.two{font-size:clamp(24px,7vw,34px);color:var(--rime)}
+.stack{display:flex;flex-direction:column;gap:6px;flex-basis:100%;margin-top:6px}
+.st.sm{font-family:"FS Stone Solid","Jost",sans-serif;font-size:17px}
+.jt{font:500 clamp(24px,7.2vw,38px)/1.1 "Jost",sans-serif;letter-spacing:.06em}
+.amp{font:500 22px/1 "Jost",sans-serif;color:var(--frost)}
+.body{margin:0 0 12px;color:var(--rime);font-size:17px}
+.go{display:inline-block;color:var(--ice);text-decoration:none;border-bottom:1px solid var(--cyan);padding:6px 0;margin-right:16px;font-size:12px;overflow-wrap:anywhere}
+.go.ghost{border-bottom-color:var(--frost)}
+.go:hover,.go:focus-visible{color:var(--glow)}
+
+/* sonar buttons */
+.sonar{position:relative;flex:0 0 auto;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:rgba(3,9,13,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sonar svg{width:100%;height:100%;display:block}
+.sonar circle,.sonar line{fill:none;stroke:var(--cyan);stroke-width:1.4;opacity:.7}
+.sonar line{opacity:.25}
+.sonar .dot{fill:var(--cyan);opacity:1}
+.sonar .sweep{fill:rgba(95,227,240,.22);transform-origin:50px 50px;animation:sweep 4s linear infinite}
+.sonar .pulse{position:absolute;inset:0;border-radius:50%;border:2px solid var(--cyan);opacity:0;pointer-events:none}
+.sonar.hit .pulse{animation:pulse 1.1s ease-out}
+.sonar:focus-visible,.ping-main:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+
+/* readings */
+.num{font:500 clamp(52px,17vw,96px)/.95 "Jost",sans-serif;letter-spacing:.02em;margin:10px 0 6px;color:var(--ice);font-variant-numeric:tabular-nums}
+.read{margin:12px 0 4px;color:var(--frost);font-size:11px}
+.split{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:10px}
+.split li{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;gap:10px}
+.split .bar{height:6px;background:linear-gradient(90deg,var(--brine),var(--cyan));transform-origin:left;transform:scaleX(var(--w))}
+.split .v{font:500 14px/1 ui-monospace,Menlo,monospace;color:var(--rime)}
+
+/* still traveling */
+.ahead{list-style:none;margin:0;padding:18px 0 10px;display:grid;gap:18px}
+.out{position:relative;padding:18px 18px 18px 70px;border:1px dashed rgba(95,227,240,.45);background:rgba(3,9,13,.55)}
+.out time{color:var(--glow)}
+.out h3{margin:6px 0 4px;font-weight:400;line-height:1.02;font-size:clamp(28px,8.6vw,46px)}
+.out p{margin:0;color:var(--rime)}
+.echo{position:absolute;left:18px;top:22px;width:34px;height:34px;border-radius:50%;border:1px dashed var(--cyan)}
+.echo::before,.echo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(95,227,240,.5);animation:out 3s ease-out infinite}
+.echo::after{animation-delay:1.5s}
+@keyframes out{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+
+/* surface */
+.surface{padding:80px 0 72px;text-align:left}
+.surface .line{font:500 clamp(24px,7vw,40px)/1.22 "Jost",sans-serif;letter-spacing:.02em;margin:10px 0 18px;color:var(--ice);text-shadow:0 2px 24px rgba(3,9,13,.9)}
+.surface .from{color:var(--rime);margin:0 0 30px;font-size:17px;text-shadow:0 1px 12px rgba(3,9,13,.9)}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.doors a{display:inline-block;padding:12px 16px;border:1px solid rgba(236,242,245,.5);background:rgba(3,9,13,.55);text-decoration:none;font:500 12px/1 "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.doors a.primary{border-color:var(--cyan);background:rgba(18,80,94,.75)}
+.tiny{color:var(--frost);font-size:11px;margin:34px 0 0;line-height:1.8}
+
+/* depth gauge (JS only) */
+.gauge{position:fixed;right:8px;top:50%;height:44vh;transform:translateY(-50%);width:16px;z-index:2;pointer-events:none;display:none}
+.gauge i{position:absolute;left:7px;top:0;bottom:0;width:1px;background:rgba(130,150,159,.45)}
+.gauge b{position:absolute;left:3px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);top:100%;transform:translateY(-50%)}
+.gauge span{position:absolute;left:-4px;font:500 8px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--frost);writing-mode:vertical-rl}
+.gauge .t{top:-46px}.gauge .btm{bottom:-40px}
+@media (min-width:700px){.js .gauge{display:block}}
+@media (min-width:900px){.gauge{right:28px}}
+
+/* full-screen ping wave from the hero */
+.wave{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--cyan);z-index:3;pointer-events:none;opacity:0}
+.wave.go1{animation:wave 1.6s cubic-bezier(.2,.6,.3,1)}
+@keyframes wave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
+
+@media (prefers-reduced-motion:reduce){
+  .sonar .sweep,.echo::before,.echo::after{animation:none}
+  .echo::before{opacity:.5}
+  .sonar.hit .pulse,.wave.go1{animation:none}
+  .sonar.hit{box-shadow:0 0 0 3px var(--cyan)}
+}
+@media (min-width:900px){
+  main{max-width:660px}
+  .hero{padding-bottom:64px}
+}
+</style>
+</head>
+<body class="nojs">
+<script>document.body.className="js";</script>
+<div class="sea" aria-hidden="true"><img src="assets/plate.jpg" alt="" width="1152" height="2048"></div>
+<div class="gauge" aria-hidden="true"><span class="t">ICE</span><i></i><b></b><span class="btm">DEEP</span></div>
+<div class="wave" aria-hidden="true"></div>
+
+<main>
+<header class="hero">
+  <img class="mark" src="assets/fangspeare-wordmark.png" alt="FANGSPEARE" width="715" height="154">
+  <p class="eyebrow">Sonar log · Oct 12 to Dec 1, 2026</p>
+  <h1>The signal reaches</h1>
+  <p class="lede">It left the ice on SoundCloud on Oct 12. Here is how far it has traveled, ring by ring.</p>
+  <button class="ping-main" type="button" id="pingMain" data-hz="60"><span class="sonar" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg></span>Send a 60 Hz ping</button>
+  <p class="hint">Sound plays only when you tap. Every ring below pings too.</p>
+  <p class="scrollcue">Scroll to rise ↓</p>
+</header>
+
+<div class="chapter"><p class="eyebrow">Part one</p><h2>The rings so far</h2></div>
+
+<section class="ring" id="ring-01">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="22.4,0.0 21.7,5.4 21.9,10.7 22.3,16.1 21.4,21.4 21.9,26.8 21.4,32.1 22.3,37.5 22.5,42.9 21.4,48.2 22.0,53.6 21.9,58.9 21.9,64.3 21.6,69.6 22.0,75.0 21.5,80.4 21.7,85.7 21.2,91.1 22.6,96.4 21.9,101.8 23.9,107.1 20.4,112.5 23.3,117.9 24.3,123.2 24.3,128.6 20.7,133.9 25.3,139.3 22.1,144.6 17.9,150.0 24.3,155.4 19.6,160.7 23.6,166.1 21.1,171.4 22.4,176.8 22.0,182.1 21.4,187.5 20.9,192.9 23.2,198.2 21.4,203.6 22.6,208.9 22.3,214.3 21.9,219.6 22.5,225.0 22.0,230.4 22.0,235.7 21.4,241.1 22.4,246.4 22.3,251.8 22.0,257.1 21.9,262.5 22.4,267.9 21.6,273.2 22.0,278.6 21.8,283.9 22.1,289.3 21.9,294.6 21.7,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 01</span><time>Sep 15, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="48" aria-label="Ping ring 01: A home on the surface"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">A home on the surface</p></div>
+    <h3 class="title"><span class="jt">fangspeare.com</span></h3>
+    <p class="body">The site goes up first, a marker planted on the ice before a single track was public.</p>
+    <a class="go" href="https://fangspeare.com/" rel="noopener">fangspeare.com</a>
+  </div>
+</section>
+<section class="ring" id="ring-02">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="22.5,0.0 21.5,5.4 22.3,10.7 21.8,16.1 22.1,21.4 21.6,26.8 21.9,32.1 22.6,37.5 22.1,42.9 21.7,48.2 21.4,53.6 21.8,58.9 22.4,64.3 22.1,69.6 21.2,75.0 21.4,80.4 22.6,85.7 22.0,91.1 23.6,96.4 23.5,101.8 23.8,107.1 21.5,112.5 25.7,117.9 24.9,123.2 21.6,128.6 22.4,133.9 22.4,139.3 20.2,144.6 28.2,150.0 23.6,155.4 25.3,160.7 18.0,166.1 24.0,171.4 26.0,176.8 25.4,182.1 25.5,187.5 22.0,192.9 22.8,198.2 21.0,203.6 22.5,208.9 21.7,214.3 22.6,219.6 21.9,225.0 21.6,230.4 21.8,235.7 22.4,241.1 22.0,246.4 21.7,251.8 22.4,257.1 22.3,262.5 21.8,267.9 22.2,273.2 22.5,278.6 22.3,283.9 21.7,289.3 21.6,294.6 22.2,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 02</span><time>Oct 12, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="52" aria-label="Ping ring 02: SoundCloud soft launch"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">SoundCloud soft launch</p></div>
+    <h3 class="title"><span class="st two">TWO SIGNALS</span><span class="stack"><span class="gl">OLD ONES</span><span class="st">TEKELI-LI</span></span></h3>
+    <p class="body">Two tracks posted seven minutes apart. The first signal leaves the ice.</p>
+    <a class="go" href="https://soundcloud.com/foster-birch" rel="noopener">soundcloud.com/foster-birch</a>
+  </div>
+</section>
+<section class="ring" id="ring-03">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="22.1,0.0 22.1,5.4 21.5,10.7 22.4,16.1 21.7,21.4 22.0,26.8 22.0,32.1 21.6,37.5 22.4,42.9 22.3,48.2 21.5,53.6 22.2,58.9 21.4,64.3 22.2,69.6 22.6,75.0 22.8,80.4 22.2,85.7 22.4,91.1 23.0,96.4 19.7,101.8 25.2,107.1 22.9,112.5 21.9,117.9 20.2,123.2 23.8,128.6 25.6,133.9 29.1,139.3 24.9,144.6 29.6,150.0 29.8,155.4 25.6,160.7 27.7,166.1 18.2,171.4 27.2,176.8 17.8,182.1 20.8,187.5 20.9,192.9 23.5,198.2 21.9,203.6 22.4,208.9 23.3,214.3 22.6,219.6 21.3,225.0 21.5,230.4 21.8,235.7 21.6,241.1 22.4,246.4 22.5,251.8 21.9,257.1 22.0,262.5 22.1,267.9 22.1,273.2 22.0,278.6 22.3,283.9 21.8,289.3 22.0,294.6 21.4,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 03</span><time>Nov 2, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="55" aria-label="Ping ring 03: First wide release"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">First wide release</p></div>
+    <h3 class="title"><span class="st">TEKELI-LI</span></h3>
+    <p class="body">Out on Spotify and Apple Music, the first FANGSPEARE release beyond SoundCloud.</p>
+    
+  </div>
+</section>
+<section class="ring" id="ring-04">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="21.5,0.0 21.6,5.4 21.9,10.7 22.4,16.1 21.7,21.4 21.7,26.8 21.5,32.1 22.5,37.5 22.4,42.9 21.7,48.2 22.1,53.6 22.5,58.9 21.7,64.3 22.3,69.6 21.6,75.0 21.5,80.4 23.5,85.7 21.9,91.1 24.2,96.4 25.1,101.8 22.0,107.1 23.1,112.5 17.0,117.9 26.7,123.2 13.3,128.6 17.2,133.9 21.1,139.3 34.0,144.6 19.4,150.0 25.0,155.4 18.9,160.7 18.2,166.1 29.4,171.4 14.3,176.8 25.9,182.1 18.8,187.5 19.0,192.9 19.1,198.2 24.6,203.6 23.4,208.9 20.5,214.3 23.1,219.6 22.4,225.0 22.5,230.4 21.5,235.7 21.5,241.1 22.5,246.4 21.4,251.8 21.6,257.1 21.8,262.5 21.5,267.9 21.9,273.2 21.5,278.6 21.6,283.9 21.6,289.3 22.0,294.6 22.6,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 04</span><time>Nov 18, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="57" aria-label="Ping ring 04: Third transmission"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">Third transmission</p></div>
+    <h3 class="title"><span class="st">SHOGGOTH</span></h3>
+    <p class="body">Posted to SoundCloud, and it becomes the most played track on the profile.</p>
+    <a class="go" href="https://soundcloud.com/foster-birch/shoggoth" rel="noopener">Hear SHOGGOTH on SoundCloud</a>
+  </div>
+</section>
+<section class="ring" id="ring-05">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="22.3,0.0 22.5,5.4 22.5,10.7 22.0,16.1 22.2,21.4 21.5,26.8 21.7,32.1 22.1,37.5 21.6,42.9 22.5,48.2 21.6,53.6 21.7,58.9 21.6,64.3 22.0,69.6 21.2,75.0 23.5,80.4 21.9,85.7 22.4,91.1 20.6,96.4 24.3,101.8 26.4,107.1 19.5,112.5 14.9,117.9 17.8,123.2 9.6,128.6 17.2,133.9 31.8,139.3 16.0,144.6 28.2,150.0 36.8,155.4 30.1,160.7 8.7,166.1 18.7,171.4 10.6,176.8 16.7,182.1 17.7,187.5 27.6,192.9 20.4,198.2 22.5,203.6 20.4,208.9 23.4,214.3 21.5,219.6 21.2,225.0 22.6,230.4 22.4,235.7 21.8,241.1 21.6,246.4 21.5,251.8 22.6,257.1 21.4,262.5 22.0,267.9 21.7,273.2 22.4,278.6 21.9,283.9 22.5,289.3 22.0,294.6 21.6,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 05</span><time>Dec 1, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="60" aria-label="Ping ring 05: Excavation 02 goes wide"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">Excavation 02 goes wide</p></div>
+    <h3 class="title"><span class="gl">OLD ONES</span></h3>
+    <p class="body">Out now on Spotify and Apple Music.</p>
+    <a class="go" href="https://open.spotify.com/track/1cKL6s42MfEfCp1xTyjxbb" rel="noopener">Stream OLD ONES on Spotify</a> <a class="go ghost" href="https://music.apple.com/us/album/old-ones-single/6831922283" rel="noopener">Apple Music</a>
+  </div>
+</section>
+
+<div class="chapter"><p class="eyebrow">Part two · surface readings</p><h2>Who is hearing it</h2></div>
+
+<section class="ring reading" id="ring-06">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="22.4,0.0 21.7,5.4 22.2,10.7 22.3,16.1 22.3,21.4 22.4,26.8 21.9,32.1 22.2,37.5 22.0,42.9 21.8,48.2 22.3,53.6 21.9,58.9 22.1,64.3 22.3,69.6 20.9,75.0 22.1,80.4 23.9,85.7 20.4,91.1 21.4,96.4 26.6,101.8 24.3,107.1 28.2,112.5 11.1,117.9 24.5,123.2 24.3,128.6 35.3,133.9 7.7,139.3 14.2,144.6 20.9,150.0 10.9,155.4 28.9,160.7 31.2,166.1 17.3,171.4 25.0,176.8 19.1,182.1 15.7,187.5 15.4,192.9 24.6,198.2 25.6,203.6 25.3,208.9 23.2,214.3 22.3,219.6 22.5,225.0 22.2,230.4 21.4,235.7 21.8,241.1 22.3,246.4 21.4,251.8 22.1,257.1 21.7,262.5 22.5,267.9 21.9,273.2 22.1,278.6 22.0,283.9 21.6,289.3 21.8,294.6 21.8,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 06</span><time>Dec 1, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="60" aria-label="Ping ring 06: SoundCloud plays"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">SoundCloud plays</p></div>
+    <p class="num" data-to="62086">62,086</p>
+    <p class="body">across three tracks, with 653 followers</p>
+    <ul class="split" aria-label="Plays per track"><li><span class="st sm">SHOGGOTH</span><span class="bar" style="--w:1.000"></span><span class="v">23,936</span></li><li><span class="gl sm">OLD ONES</span><span class="bar" style="--w:0.850"></span><span class="v">20,339</span></li><li><span class="st sm">TEKELI-LI</span><span class="bar" style="--w:0.744"></span><span class="v">17,811</span></li></ul>
+    <p class="read">Read on public pages Dec 1, 2026</p>
+    <a class="go" href="https://soundcloud.com/foster-birch" rel="noopener">soundcloud.com/foster-birch</a>
+  </div>
+</section>
+<section class="ring reading" id="ring-07">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="21.6,0.0 21.5,5.4 21.8,10.7 22.0,16.1 21.9,21.4 21.5,26.8 22.4,32.1 21.7,37.5 22.5,42.9 21.9,48.2 21.6,53.6 21.9,58.9 21.3,64.3 22.2,69.6 21.6,75.0 22.2,80.4 21.7,85.7 19.3,91.1 23.3,96.4 20.2,101.8 21.1,107.1 27.2,112.5 16.8,117.9 23.1,123.2 28.3,128.6 36.8,133.9 19.5,139.3 9.5,144.6 5.3,150.0 31.6,155.4 34.7,160.7 28.3,166.1 24.2,171.4 30.9,176.8 21.7,182.1 14.9,187.5 24.5,192.9 25.0,198.2 21.4,203.6 19.4,208.9 20.3,214.3 21.2,219.6 21.1,225.0 22.3,230.4 21.7,235.7 22.5,241.1 22.5,246.4 21.9,251.8 22.5,257.1 21.6,262.5 21.7,267.9 22.0,273.2 21.7,278.6 21.9,283.9 22.1,289.3 22.2,294.6 22.1,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 07</span><time>Dec 1, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="58" aria-label="Ping ring 07: Instagram followers"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">Instagram followers</p></div>
+    <p class="num" data-to="6772">6,772</p>
+    <p class="body">@fangspeare</p>
+    
+    <p class="read">Read on public pages Dec 1, 2026</p>
+    <a class="go" href="https://www.instagram.com/fangspeare/" rel="noopener">instagram.com/fangspeare</a>
+  </div>
+</section>
+<section class="ring reading" id="ring-08">
+  <svg class="trace" viewBox="0 0 44 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="22.6,0.0 22.2,5.4 21.7,10.7 21.7,16.1 22.0,21.4 22.0,26.8 22.4,32.1 21.7,37.5 21.7,42.9 22.5,48.2 21.5,53.6 22.5,58.9 21.9,64.3 22.1,69.6 22.0,75.0 22.2,80.4 23.3,85.7 20.0,91.1 24.6,96.4 20.1,101.8 23.1,107.1 26.8,112.5 20.1,117.9 15.2,123.2 13.2,128.6 27.6,133.9 31.4,139.3 13.0,144.6 22.8,150.0 10.3,155.4 22.4,160.7 14.7,166.1 10.8,171.4 17.4,176.8 20.4,182.1 26.8,187.5 20.5,192.9 23.9,198.2 20.6,203.6 20.6,208.9 22.6,214.3 21.3,219.6 21.6,225.0 21.9,230.4 21.8,235.7 21.4,241.1 22.0,246.4 22.4,251.8 22.3,257.1 21.5,262.5 21.6,267.9 22.1,273.2 21.8,278.6 21.4,283.9 21.7,289.3 21.4,294.6 22.3,300.0"/></svg>
+  <div class="log">
+    <p class="stamp"><span class="no">Ring 08</span><time>Dec 1, 2026</time></p>
+    <div class="head"><button class="sonar" type="button" data-hz="56" aria-label="Ping ring 08: TikTok followers"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="32"/><circle class="c3" cx="50" cy="50" r="18"/><circle class="dot" cx="50" cy="50" r="5"/><line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/><path class="sweep" d="M50 50 L50 4 A46 46 0 0 1 90 28 Z"/></svg><span class="pulse" aria-hidden="true"></span></button><p class="kicker">TikTok followers</p></div>
+    <p class="num" data-to="2711">2,711</p>
+    <p class="body">@fangspeare</p>
+    
+    <p class="read">Read on public pages Dec 1, 2026</p>
+    <a class="go" href="https://www.tiktok.com/@fangspeare" rel="noopener">tiktok.com/@fangspeare</a>
+  </div>
+</section>
+
+<div class="chapter"><p class="eyebrow">Part three</p><h2>Signals still traveling</h2></div>
+<ul class="ahead">
+  <li class="out">
+    <span class="echo" aria-hidden="true"></span>
+    <time>Dec 20</time>
+    <h3 class="st">DARKVISION</h3>
+    <p>Premieres on SoundCloud.</p>
+  </li>
+  <li class="out">
+    <span class="echo" aria-hidden="true"></span>
+    <time>Dec 30</time>
+    <h3 class="st">SHOGGOTH</h3>
+    <p>Goes wide on Spotify and Apple Music.</p>
+  </li>
+  <li class="out">
+    <span class="echo" aria-hidden="true"></span>
+    <time>Next</time>
+    <h3 class="st">MOUNTAINS OF MADNESS</h3>
+    <p>The title track that caps the EP.</p>
+  </li>
+  <li class="out">
+    <span class="echo" aria-hidden="true"></span>
+    <time>After that</time>
+    <h3 class="st">DEMIGODS</h3>
+    <p>The next EP, taking shape below.</p>
+  </li>
+</ul>
+
+<footer class="surface">
+  <p class="eyebrow">Surface reached</p>
+  <p class="line">Up here, we can hear every ring. Keep sending them.</p>
+  <p class="from">With love and loud speakers, from Gordon's team.</p>
+  <ul class="doors">
+    <li><a class="primary" href="https://open.spotify.com/track/1cKL6s42MfEfCp1xTyjxbb" rel="noopener">Stream OLD ONES</a></li>
+    <li><a href="https://music.apple.com/us/album/old-ones-single/6831922283" rel="noopener">Apple Music</a></li>
+    <li><a href="https://soundcloud.com/foster-birch" rel="noopener">SoundCloud</a></li>
+    <li><a href="https://www.instagram.com/fangspeare/" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@fangspeare" rel="noopener">TikTok</a></li>
+    <li><a href="https://fangspeare.com/" rel="noopener">fangspeare.com</a></li>
+  </ul>
+  <p class="tiny">Every number on this page was read on public pages Dec 1, 2026.<br>FANGSPEARE · Ghost Voltage Records<br>Background plate made for this page.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ctx = null, muted = false;
+
+  // sub-bass ping: a 60 Hz body, a 120 Hz harmonic so phone speakers can carry it, and a soft sonar click on top
+  function ping(hz){
+    try{
+      if(!ctx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; ctx = new AC(); }
+      if(ctx.state === "suspended") ctx.resume();
+      var t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = .9; out.connect(ctx.destination);
+      [[hz,.55,1.4],[hz*2,.28,.9],[hz*3,.08,.5]].forEach(function(p){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(p[0]*2.2, t);
+        o.frequency.exponentialRampToValueAtTime(p[0], t+.09);
+        g.gain.setValueAtTime(.0001, t);
+        g.gain.exponentialRampToValueAtTime(p[1], t+.012);
+        g.gain.exponentialRampToValueAtTime(.0001, t+p[2]);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t+p[2]+.05);
+      });
+      var c = ctx.createOscillator(), cg = ctx.createGain();
+      c.type = "sine"; c.frequency.value = 1480;
+      cg.gain.setValueAtTime(.0001, t); cg.gain.exponentialRampToValueAtTime(.05, t+.005); cg.gain.exponentialRampToValueAtTime(.0001, t+.35);
+      c.connect(cg); cg.connect(out); c.start(t); c.stop(t+.4);
+    }catch(e){}
+  }
+
+  function flash(btn){
+    btn.classList.remove("hit"); void btn.offsetWidth; btn.classList.add("hit");
+    setTimeout(function(){ btn.classList.remove("hit"); }, 1200);
+  }
+
+  document.querySelectorAll(".sonar").forEach(function(b){
+    if(b.tagName !== "BUTTON") return;
+    b.addEventListener("click", function(){ ping(+b.dataset.hz || 60); flash(b); });
+  });
+
+  var wave = document.querySelector(".wave");
+  document.getElementById("pingMain").addEventListener("click", function(){
+    ping(60);
+    if(!reduce){ wave.classList.remove("go1"); void wave.offsetWidth; wave.classList.add("go1"); }
+  });
+
+  // count-up on the readings, only when motion is welcome; the real value is already in the HTML
+  var nums = [].slice.call(document.querySelectorAll(".num[data-to]"));
+  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+  if(!reduce && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, to = +el.dataset.to, t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var k = Math.min(1, (ts - t0) / 1400), ease = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(to * ease);
+          if(k < 1) requestAnimationFrame(step); else el.textContent = fmt(to);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold:.6});
+    nums.forEach(function(n){ io.observe(n); });
+  }
+
+  // ascent: the plate pans from the abyss up to the ice, the gauge rises
+  var img = document.querySelector(".sea img"), dot = document.querySelector(".gauge b");
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var k = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    dot.style.top = (100 - k*100) + "%";
+    var travel = img.offsetHeight - innerHeight;
+    if(travel > 0) img.style.transform = "translate(-50%," + (travel * (reduce ? .5 : .35 + .65*k)).toFixed(1) + "px)";
+  }
+  addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener("resize", onScroll);
+  if(img.complete) onScroll(); else img.addEventListener("load", onScroll);
+})();
+</script>
+</body>
+</html>
